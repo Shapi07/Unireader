@@ -1,0 +1,17 @@
+{
+  "name": "Universal Reader & Digital Library",
+  "short_name": "UniReader",
+  "description": "Universal multi-universe digital library and character companion explorer platform.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a140f",
+  "theme_color": "#d4af37",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%23112217'/%3E%3Cpath d='M120 100 L392 100 Q412 100 412 120 L412 392 Q412 412 392 412 L120 412 Q100 412 100 392 L100 120 Q100 100 120 100 Z' fill='%23f6ebd4' stroke='%23d4af37' stroke-width='16'/%3E%3Cpath d='M256 120 L256 392' stroke='%23d4af37' stroke-width='8' stroke-dasharray='8,8'/%3E%3Ctext x='256' y='270' font-size='120' text-anchor='middle' fill='%232c1c0f'%3E📚%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="parchment" data-mode="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description"
+        content="Universal Multi-Universe Digital Library & Interactive Companion Explorer Platform. Read PDFs and EPUBs with themes, notes, bookmarks, and lore tracking.">
+    <meta name="theme-color" content="#d4af37">
+    <title>Universal Reader & Chronicles Platform</title>
+
+    <!-- Web App Manifest for PWA -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Reading Progress Indicator Bar -->
+    <div id="reading-progress-bar" class="reading-progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+    <!-- Auth Modal -->
+    <div id="login-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Universal Reader & Chronicles</h2>
+            <p>Welcome to the multi-universe library. Log in to sync reading progress across devices.</p>
+
+            <div class="login-buttons">
+                <button id="google-login" class="btn google-btn">
+                    Log in with Google
+                </button>
+                <button id="guest-login" class="btn guest-btn">
+                    Continue as Guest
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <header>
+        <div class="header-title-container">
+            <h1 id="main-title">Universal Library</h1>
+            <div class="subtitle" id="main-subtitle">Digital Chronicles & Dual Reader Engine</div>
+            <div class="header-divider"></div>
+            <!-- User Info display -->
+            <div id="user-info" style="margin-top: 10px; font-weight: bold;"></div>
+        </div>
+    </header>
+
+    <!-- Tab Navigation Bar -->
+    <nav class="navigation-tabs" aria-label="Application Tabs">
+        <button class="tab-button active" id="tab-chronicles" data-target="chronicles-module">
+            🏰 Companion Chronicles
+        </button>
+        <button class="tab-button" id="tab-reader" data-target="reader-module">
+            📜 Reader Viewport
+        </button>
+    </nav>
+
+    <!-- Main Application Grid (Chronicles Module) -->
+    <main class="app-container active-module" id="chronicles-module">
+
+        <!-- Sidebar Panel: Character & Topic Selection List -->
+        <section class="sidebar" aria-label="Character Selection">
+            <!-- Universe Selector Dropdown -->
+            <div class="universe-selector-container">
+                <label for="universe-select" class="universe-label">UNIVERSE</label>
+                <select id="universe-select" class="universe-select-dropdown" aria-label="Select Active Universe">
+                    <!-- Populated dynamically -->
+                </select>
+            </div>
+
+            <!-- Category Filter Chips -->
+            <div id="category-filter-container" class="category-filter-container" aria-label="Filter by Category">
+                <!-- Dynamically populated via script.js -->
+            </div>
+
+            <div class="sidebar-header-row">
+                <h2>Lore Entries</h2>
+                <span id="chronicles-count-badge" class="count-badge">0</span>
+            </div>
+
+            <ul class="character-list" id="character-list" role="tablist">
+                <!-- Dynamically populated via script.js -->
+            </ul>
+        </section>
+
+        <!-- Details Panel: Dynamic Chronicle Sheet -->
+        <section class="detail-window" id="detail-window" aria-live="polite" aria-label="Character Details">
+
+            <!-- Default Placeholder View -->
+            <div class="placeholder-view" id="placeholder-view">
+                <div class="icon">🗝️</div>
+                <h3>Explore the Chronicles</h3>
+                <p>Select a universe, category, or lore entry from the left list to reveal details, attributes, quotes, and background lore.</p>
+            </div>
+
+            <!-- Detailed Profile Card -->
+            <article class="character-details" id="character-details">
+                <!-- Details Header -->
+                <div class="detail-header">
+                    <h2 class="detail-name" id="detail-name">Title / Name</h2>
+                    <div class="detail-meta" id="detail-meta">Role / Category</div>
+                </div>
+
+                <!-- Decorative Divider -->
+                <div class="detail-divider">
+                    <span>◆</span>
+                </div>
+
+                <!-- Dynamic Content Area -->
+                <div class="detail-content-grid">
+                    <!-- Biography / Lore Description -->
+                    <div class="detail-description" id="detail-description">
+                        Lore content goes here...
+                    </div>
+
+                    <!-- Attributes List -->
+                    <div class="attributes-shelf" id="detail-attributes">
+                        <!-- Badges dynamically added via JavaScript -->
+                    </div>
+
+                    <!-- Signature Character Quote -->
+                    <div class="detail-quote-box" id="detail-quote-box">
+                        <p class="detail-quote" id="detail-quote">"Quote goes here..."</p>
+                        <span class="detail-quote-author" id="detail-quote-author">- Author</span>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <!-- PDF & EPUB Reader Module -->
+    <section class="reader-container" id="reader-module" style="display: none;" aria-label="Book Reader">
+        <div class="reader-card">
+            <!-- Mobile-First Streamlined Reader Toolbar -->
+            <div class="reader-toolbar">
+                <!-- Section 1: Book Library Selector & Admin Panel Trigger -->
+                <div class="toolbar-section library-controls">
+                    <select id="book-catalog-select" class="book-select-dropdown" aria-label="Select Book from Library">
+                        <!-- Populated dynamically -->
+                    </select>
+                    <button id="admin-panel-btn" class="control-btn admin-btn" title="Open Admin Management">
+                        <span>⚙️</span> <span class="btn-text-desktop">Admin</span>
+                    </button>
+                </div>
+
+                <!-- Section 2: Page Navigation Controls -->
+                <div class="toolbar-section navigation-controls">
+                    <button id="prev-page-btn" class="control-btn nav-btn" disabled aria-label="Previous Page">◀ Prev</button>
+
+                    <div class="page-jump-container">
+                        <span class="page-label">PAGE</span>
+                        <input type="number" id="page-jump-input" class="page-input" min="1" value="1"
+                            aria-label="Current Page" />
+                        <span class="page-label">OF <strong id="page-count">0</strong></span>
+                    </div>
+
+                    <button id="next-page-btn" class="control-btn nav-btn" disabled aria-label="Next Page">Next ▶</button>
+                </div>
+
+                <!-- Section 3: Desktop Secondary Tools & Unified Settings Trigger -->
+                <div class="toolbar-section feature-controls desktop-only-controls">
+                    <button id="bookmark-toggle-btn" class="control-btn bookmark-btn" title="Toggle Bookmark for Page">
+                        <span class="bookmark-icon">📑</span>
+                        <span id="bookmark-btn-text">Bookmark</span>
+                    </button>
+
+                    <div class="search-box">
+                        <input type="text" id="pdf-search-input" class="search-input" placeholder="Search book text..."
+                            aria-label="Search Book Text" />
+                        <button id="pdf-search-btn" class="control-btn search-btn" aria-label="Run Search" title="Search">🔍</button>
+                    </div>
+
+                    <button id="add-note-btn" class="control-btn note-btn" title="Add Note for Current Page">
+                        <span>📝</span> Note
+                    </button>
+
+                    <button id="toggle-panel-btn" class="control-btn panel-toggle-btn" title="Toggle Side Panel">
+                        <span>📚</span> Panel
+                    </button>
+                </div>
+
+                <!-- Section 4: Zoom Controls & Settings Modal Button -->
+                <div class="toolbar-section zoom-and-settings-controls">
+                    <div class="zoom-controls desktop-only-controls">
+                        <button id="zoom-out-btn" class="control-btn zoom-btn" disabled aria-label="Zoom Out">−</button>
+                        <span id="zoom-percent" class="zoom-display">100%</span>
+                        <button id="zoom-in-btn" class="control-btn zoom-btn" disabled aria-label="Zoom In">+</button>
+                    </div>
+
+                    <!-- Unified Settings & Menu Trigger Button (Always Visible) -->
+                    <button id="settings-modal-btn" class="control-btn settings-trigger-btn" title="Open Settings & Tools Menu" aria-label="Open Reader Settings">
+                        <span>⚙️</span> <span class="menu-label-text">Menu</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Reader Main Content Wrapper (Viewport + Side Panel) -->
+            <div class="reader-content-layout">
+                <!-- Viewport Container -->
+                <div class="pdf-viewport" style="position: relative;">
+                    <div class="pdf-scroll-wrapper" id="pdf-scroll-wrapper">
+                        <canvas id="pdf-canvas"></canvas>
+                    </div>
+
+                    <!-- EPUB Container -->
+                    <div id="epub-viewer" class="epub-viewport" style="display: none; width: 100%; height: 100%; min-height: 600px;"></div>
+
+                    <!-- Invisible click zones for page turning -->
+                    <div id="click-left"
+                        style="position: absolute; top: 0; left: 0; width: 20%; height: 100%; cursor: pointer;"></div>
+                    <div id="click-right"
+                        style="position: absolute; top: 0; right: 0; width: 20%; height: 100%; cursor: pointer;"></div>
+
+                    <!-- Status/Loading overlay -->
+                    <div id="pdf-loading-overlay" class="pdf-overlay" style="display: none;">
+                        <div class="overlay-spinner"></div>
+                        <p id="pdf-loading-text">Loading Document...</p>
+                    </div>
+                </div>
+
+                <!-- Reader Side Companion Panel (Search Results, Notes, Bookmarks) -->
+                <aside id="reader-side-panel" class="reader-side-panel collapsed">
+                    <div class="panel-header">
+                        <div class="panel-tabs">
+                            <button class="panel-tab-btn active" data-tab="tab-search">🔍 Search</button>
+                            <button class="panel-tab-btn" data-tab="tab-notes">📝 Notes (<span id="notes-count">0</span>)</button>
+                            <button class="panel-tab-btn" data-tab="tab-bookmarks">🔖 Bookmarks (<span id="bookmarks-count">0</span>)</button>
+                        </div>
+                        <button id="close-panel-btn" class="panel-close-btn" title="Close Panel">✕</button>
+                    </div>
+
+                    <!-- Backup Action Bar -->
+                    <div class="panel-backup-bar">
+                        <button id="export-backup-btn" class="control-btn backup-btn" title="Export Bookmarks & Notes Backup">
+                            <span>💾</span> Export
+                        </button>
+                        <button id="import-backup-btn" class="control-btn backup-btn" title="Import Bookmarks & Notes Backup">
+                            <span>📂</span> Import
+                        </button>
+                        <input type="file" id="import-file-input" accept=".json" style="display: none;" />
+                    </div>
+
+                    <div class="panel-body">
+                        <!-- Tab 1: Search Results -->
+                        <div id="tab-search" class="panel-tab-content active">
+                            <div id="search-status" class="search-status-box" style="display: none;"></div>
+                            <div id="search-results-list" class="results-list">
+                                <p class="panel-empty-text">Enter keywords in the search tool to query text across document pages.</p>
+                            </div>
+                        </div>
+
+                        <!-- Tab 2: Notes -->
+                        <div id="tab-notes" class="panel-tab-content">
+                            <div class="note-editor-card">
+                                <h4 class="note-editor-title">Note for Page <span id="note-current-page-num">1</span></h4>
+                                <textarea id="note-text-input" class="note-textarea" placeholder="Record your notes or observations for this page..."></textarea>
+                                <button id="save-note-btn" class="control-btn save-note-btn">Save Note</button>
+                            </div>
+                            <div id="notes-list" class="notes-list">
+                                <p class="panel-empty-text">No notes recorded for this book yet.</p>
+                            </div>
+                        </div>
+
+                        <!-- Tab 3: Bookmarks -->
+                        <div id="tab-bookmarks" class="panel-tab-content">
+                            <div id="bookmarks-list" class="bookmarks-list">
+                                <p class="panel-empty-text">No bookmarks saved yet. Click the 📑 Bookmark button to pin pages.</p>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Floating Navigation Buttons -->
+            <div class="floating-nav">
+                <button id="prev-btn" class="control-btn">Back</button>
+                <button id="next-btn" class="control-btn">Forward</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Universal Settings & Menu Modal (#settings-modal) -->
+    <div id="settings-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content settings-modal-content">
+            <div class="settings-modal-header">
+                <h2>⚙️ Settings & Tools</h2>
+                <button id="settings-modal-close" class="modal-close-btn" title="Close Settings">✕</button>
+            </div>
+
+            <div class="settings-modal-body">
+                <!-- Section 1: Quick Reader Actions & Navigation -->
+                <div class="settings-group">
+                    <h3>📖 Reader Quick Tools</h3>
+                    <div class="settings-tools-grid">
+                        <button id="modal-bookmark-btn" class="control-btn settings-action-btn">
+                            <span>📑</span> <span id="modal-bookmark-text">Bookmark Page</span>
+                        </button>
+                        <button id="modal-add-note-btn" class="control-btn settings-action-btn">
+                            <span>📝</span> Add Note
+                        </button>
+                        <button id="modal-toggle-panel-btn" class="control-btn settings-action-btn">
+                            <span>📚</span> Open Panel
+                        </button>
+                    </div>
+
+                    <!-- Search Tool in Settings -->
+                    <div class="settings-search-box">
+                        <input type="text" id="modal-search-input" class="search-input" placeholder="Search book text..." aria-label="Search text" />
+                        <button id="modal-search-btn" class="control-btn search-btn">🔍 Search</button>
+                    </div>
+
+                    <!-- Zoom Controls in Settings -->
+                    <div class="settings-zoom-row">
+                        <span class="settings-label">Zoom Level:</span>
+                        <button id="modal-zoom-out-btn" class="control-btn zoom-btn">−</button>
+                        <span id="modal-zoom-percent" class="zoom-display">100%</span>
+                        <button id="modal-zoom-in-btn" class="control-btn zoom-btn">+</button>
+                    </div>
+                </div>
+
+                <!-- Section 2: Visual Theme & Presets Engine -->
+                <div class="settings-group">
+                    <h3>🎨 Visual Theme & Mode</h3>
+                    <div class="theme-settings-row">
+                        <div class="setting-item">
+                            <label for="theme-preset-select" class="settings-label">Theme Style:</label>
+                            <select id="theme-preset-select" class="settings-select">
+                                <option value="parchment">📜 Parchment / Classic Fantasy</option>
+                                <option value="cyber">⚡ Cyber / Dark Sci-Fi</option>
+                                <option value="academic">🏛️ Minimalist Academic</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-item">
+                            <label for="dark-mode-toggle" class="settings-label">Dark Mode:</label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="dark-mode-toggle" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Typography Customization -->
+                <div class="settings-group">
+                    <h3>🔤 Typography & Reading Experience</h3>
+                    
+                    <div class="setting-item">
+                        <div class="setting-label-row">
+                            <label for="font-size-slider" class="settings-label">Font Size:</label>
+                            <span id="font-size-val" class="setting-val-display">100%</span>
+                        </div>
+                        <input type="range" id="font-size-slider" min="80" max="150" step="5" value="100" class="settings-range-slider">
+                    </div>
+
+                    <div class="setting-item">
+                        <label for="font-family-select" class="settings-label">Font Family:</label>
+                        <select id="font-family-select" class="settings-select">
+                            <option value="serif">Serif (Lora / Cinzel)</option>
+                            <option value="sans-serif">Sans-Serif (Inter / System)</option>
+                            <option value="monospace">Monospace (Courier)</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-label-row">
+                            <label for="line-height-slider" class="settings-label">Line Height:</label>
+                            <span id="line-height-val" class="setting-val-display">1.6</span>
+                        </div>
+                        <input type="range" id="line-height-slider" min="1.2" max="2.2" step="0.1" value="1.6" class="settings-range-slider">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Admin Trigger -->
+    <div id="admin-trigger" title="Admin Panel"
+        style="position: fixed; bottom: 10px; right: 10px; cursor: pointer; opacity: 0.1;">⚙️</div>
+
+    <!-- Admin Management Modal -->
+    <div id="admin-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content admin-modal-content">
+            <button id="admin-modal-close" class="modal-close-btn" title="Close Admin Modal">✕</button>
+
+            <!-- View 1: Password Auth -->
+            <div id="admin-auth-view" class="admin-view-step">
+                <h2>⚙️ Admin Authentication</h2>
+                <p>Enter the admin password to access library catalog and chronicles management.</p>
+                <div class="admin-input-group">
+                    <input type="password" id="admin-password-input" class="admin-input" placeholder="Enter admin password..." />
+                    <button id="admin-login-btn" class="control-btn">Login as Admin</button>
+                </div>
+            </div>
+
+            <!-- View 2: Admin Dashboard (Tabs for Books & Chronicles) -->
+            <div id="admin-dashboard-view" class="admin-view-step" style="display: none;">
+                <div class="admin-dashboard-tabs">
+                    <button class="admin-tab-btn active" id="admin-tab-books" data-tab="admin-books-section">📚 Book Catalog</button>
+                    <button class="admin-tab-btn" id="admin-tab-chronicles" data-tab="admin-chronicles-section">🏰 Dynamic Chronicles</button>
+                </div>
+
+                <!-- Admin Tab 1: Book Catalog Management -->
+                <div id="admin-books-section" class="admin-section-content active">
+                    <h2>📚 Book Catalog Management</h2>
+                    <p>Upload new PDF or EPUB books to the library catalog, or manage existing titles.</p>
+
+                    <div class="admin-upload-card">
+                        <h3>Add New Book (PDF / EPUB)</h3>
+                        <form id="admin-add-book-form">
+                            <div class="form-row">
+                                <input type="text" id="new-book-title" class="admin-input" placeholder="Book Title *" required />
+                                <input type="text" id="new-book-author" class="admin-input" placeholder="Author Name" />
+                            </div>
+                            <div class="form-row">
+                                <select id="new-book-format" class="admin-input">
+                                    <option value="pdf">PDF Format (.pdf)</option>
+                                    <option value="epub">EPUB Format (.epub)</option>
+                                </select>
+                                <input type="file" id="new-book-file" accept=".pdf,.epub" class="admin-file-input" required />
+                            </div>
+                            <button type="submit" id="upload-book-btn" class="control-btn">➕ Upload Book to Library</button>
+                        </form>
+                    </div>
+
+                    <div class="admin-catalog-section">
+                        <h3>Current Library Catalog</h3>
+                        <div id="admin-catalog-list" class="admin-catalog-list">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Tab 2: Chronicles & Universes Management -->
+                <div id="admin-chronicles-section" class="admin-section-content" style="display: none;">
+                    <h2>🏰 Dynamic Chronicles Management</h2>
+                    <p>Create and edit custom universes, categories, and character/topic lore cards.</p>
+
+                    <!-- Add/Manage Universe -->
+                    <div class="admin-upload-card">
+                        <h3>Add New Universe</h3>
+                        <form id="admin-add-universe-form">
+                            <div class="form-row">
+                                <input type="text" id="new-universe-id" class="admin-input" placeholder="Universe ID (e.g. dune) *" required />
+                                <input type="text" id="new-universe-name" class="admin-input" placeholder="Universe Title *" required />
+                            </div>
+                            <button type="submit" class="control-btn">➕ Create Universe</button>
+                        </form>
+                    </div>
+
+                    <!-- Add/Manage Lore Card -->
+                    <div class="admin-upload-card">
+                        <h3>Add New Lore Card</h3>
+                        <form id="admin-add-card-form">
+                            <div class="form-row">
+                                <select id="new-card-universe" class="admin-input" required>
+                                    <!-- Dynamic options -->
+                                </select>
+                                <input type="text" id="new-card-category" class="admin-input" placeholder="Category (e.g. Companions, Houses) *" required />
+                            </div>
+                            <div class="form-row">
+                                <input type="text" id="new-card-name" class="admin-input" placeholder="Character/Topic Name *" required />
+                                <input type="text" id="new-card-role" class="admin-input" placeholder="Role / Subtitle *" required />
+                            </div>
+                            <div class="form-row">
+                                <input type="text" id="new-card-race" class="admin-input" placeholder="Race / Type" />
+                                <input type="text" id="new-card-home" class="admin-input" placeholder="Origin / Homeworld" />
+                                <input type="text" id="new-card-weapon" class="admin-input" placeholder="Key Item / Weapon" />
+                            </div>
+                            <div class="form-row">
+                                <textarea id="new-card-desc" class="admin-input admin-textarea" placeholder="Description / Biography (Markdown ready)..." rows="3" required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <input type="text" id="new-card-quote" class="admin-input" placeholder="Signature Quote" />
+                                <input type="text" id="new-card-quote-author" class="admin-input" placeholder="Quote Author" />
+                            </div>
+                            <button type="submit" class="control-btn">➕ Add Lore Card</button>
+                        </form>
+                    </div>
+
+                    <div class="admin-catalog-section">
+                        <h3>Current Universes & Lore Cards</h3>
+                        <div id="admin-chronicles-list" class="admin-catalog-list">
+                            <!-- Dynamic listing -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Universal Digital Library & Chronicles Platform. Powered by Vanilla JavaScript, PDF.js, ePub.js & Firebase.</p>
+    </footer>
+
+    <!-- JSZip & ePub.js Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/epub.js/0.3.88/epub.min.js"></script>
+
+    <!-- PDF.js Core Library CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+
+    <!-- Firebase & Application Script -->
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
